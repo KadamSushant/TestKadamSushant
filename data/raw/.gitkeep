@@ -1,0 +1,15 @@
+# Raw Data Directory
+
+This directory contains raw input data files (Excel, CSV, etc.) before processing.
+
+## Naming Convention
+
+- `portfolio_*.xlsx` - Portfolio data
+- `transactions_*.csv` - Transaction records
+- `dividends_*.csv` - Dividend information
+
+## Notes
+
+- Keep original files unmodified
+- Processed versions go to `../processed/`
+- Document data sources and update frequency

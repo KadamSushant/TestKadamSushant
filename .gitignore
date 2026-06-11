@@ -1,0 +1,129 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Claude Code (contains secrets in env block)
+.claude/settings.json
+.claude/settings.local.json
+.mcp.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+ENV/
+env/
+.venv
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+.Thumbs.db
+
+# Streamlit
+.streamlit/
+*.streamlit.cache
+
+# Logs
+logs/
+*.log
+
+# Data (keep directory structure, ignore files)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Test coverage
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Documentation
+site/
+docs/_build/
+
+# IDE specific
+.vscode
+.idea
+*.sublime-project
+*.sublime-workspace
+
+# Package managers
+package-lock.json
+poetry.lock
+pipfile.lock
+
+# Miscellaneous
+.cache/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json

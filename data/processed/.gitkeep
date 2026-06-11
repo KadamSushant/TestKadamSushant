@@ -1,0 +1,23 @@
+# Processed Data Directory
+
+This directory contains cleaned and processed data files ready for analysis.
+
+## File Types
+
+- `.pkl` - Pickled pandas DataFrames (fast loading)
+- `.csv` - CSV exports
+- `.json` - JSON serialized data
+
+## Processing Steps
+
+1. Data validation
+2. Data cleaning
+3. Feature engineering
+4. Aggregation
+5. Caching for performance
+
+## Notes
+
+- Auto-generated from raw data
+- Safe to delete and regenerate
+- Include timestamps in filenames

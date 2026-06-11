@@ -1,0 +1,33 @@
+# Core Streamlit and Web Framework
+streamlit==1.28.1
+
+# Data Processing and Analysis
+pandas==2.1.3
+numpy==1.26.2
+openpyxl==3.11.0
+
+# Visualization
+matplotlib==3.8.2
+plotly==5.18.0
+seaborn==0.13.0
+
+# Data Management
+sqlalchemy==2.0.23
+python-dotenv==1.0.0
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# Code Quality and Linting
+pylint==3.0.3
+black==23.12.0
+flake8==6.1.0
+
+# Utilities
+requests==2.31.0
+click==8.1.7
+
+# Development dependencies (optional)
+ipython==8.18.1
+jupyter==1.0.0
