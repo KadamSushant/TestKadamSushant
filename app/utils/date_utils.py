@@ -4,29 +4,30 @@ Date utilities for financial year calculations and date operations.
 Provides functions for handling Indian financial year (FY) and date operations.
 """
 
-import pandas as pd
-from datetime import datetime, timedelta
-from typing import Tuple, Optional, Union
-from pandas.api.types import is_numeric_dtype
 import logging
+from datetime import datetime, timedelta
+from typing import Optional, Tuple, Union
+
+import pandas as pd
+from pandas.api.types import is_numeric_dtype
 
 logger = logging.getLogger(__name__)
 
 # Financial Year Configuration (India)
 FY_START_MONTH = 4  # April
-FY_END_MONTH = 3    # March
+FY_END_MONTH = 3  # March
 
 
 def get_financial_year(date: pd.Timestamp) -> int:
     """
     Get financial year for a given date (India FY: Apr-Mar).
-    
+
     Args:
         date (pd.Timestamp): Date to get financial year for
-        
+
     Returns:
         int: Financial year (e.g., 2024 for FY 2023-24)
-        
+
     Example:
         >>> get_financial_year(pd.Timestamp("2024-01-15"))
         2024
@@ -35,7 +36,7 @@ def get_financial_year(date: pd.Timestamp) -> int:
     """
     date = pd.to_datetime(date)
     year = date.year
-    
+
     # If month is >= 4 (Apr onwards), it's the next financial year
     if date.month >= FY_START_MONTH:
         return year + 1
@@ -46,13 +47,13 @@ def get_financial_year(date: pd.Timestamp) -> int:
 def get_fy_range(financial_year: int) -> Tuple[datetime, datetime]:
     """
     Get start and end dates for a financial year.
-    
+
     Args:
         financial_year (int): Financial year (e.g., 2024 for FY 2023-24)
-        
+
     Returns:
         Tuple[datetime, datetime]: (start_date, end_date)
-        
+
     Example:
         >>> start, end = get_fy_range(2024)
         >>> print(start, end)
@@ -61,53 +62,52 @@ def get_fy_range(financial_year: int) -> Tuple[datetime, datetime]:
     start_year = financial_year - 1
     start_date = datetime(start_year, FY_START_MONTH, 1)
     end_date = datetime(financial_year, FY_END_MONTH, 31)
-    
+
     return start_date, end_date
 
 
 def filter_by_financial_year(
-    df: pd.DataFrame,
-    financial_year: int,
-    date_column: str = "Date"
+    df: pd.DataFrame, financial_year: int, date_column: str = "Date"
 ) -> pd.DataFrame:
     """
     Filter DataFrame by financial year.
-    
+
     Args:
         df (pd.DataFrame): DataFrame with date column
         financial_year (int): Financial year to filter for
         date_column (str): Name of date column
-        
+
     Returns:
         pd.DataFrame: Filtered DataFrame
-        
+
     Example:
         >>> df_fy = filter_by_financial_year(df, 2024)
     """
     if date_column not in df.columns:
         raise ValueError(f"Column '{date_column}' not found in DataFrame")
-    
+
     start_date, end_date = get_fy_range(financial_year)
-    
+
     df_copy = df.copy()
     df_copy[date_column] = pd.to_datetime(df_copy[date_column])
-    
+
     filtered_df = df_copy[
-        (df_copy[date_column] >= start_date) &
-        (df_copy[date_column] <= end_date)
+        (df_copy[date_column] >= start_date) & (df_copy[date_column] <= end_date)
     ]
-    
-    logger.info(f"Filtered {len(filtered_df)} rows for FY {financial_year-1}-{financial_year}")
+
+    logger.info(
+        f"Filtered {len(filtered_df)} rows for FY {financial_year-1}-{financial_year}"
+    )
     return filtered_df
 
 
 def get_current_financial_year() -> int:
     """
     Get current financial year.
-    
+
     Returns:
         int: Current financial year
-        
+
     Example:
         >>> fy = get_current_financial_year()
         >>> print(f"Current FY: {fy-1}-{fy}")
@@ -119,13 +119,13 @@ def get_current_financial_year() -> int:
 def get_financial_year_label(financial_year: int) -> str:
     """
     Get formatted financial year label.
-    
+
     Args:
         financial_year (int): Financial year
-        
+
     Returns:
         str: Formatted label (e.g., "FY 2023-24")
-        
+
     Example:
         >>> get_financial_year_label(2024)
         'FY 2023-24'
@@ -137,16 +137,16 @@ def get_financial_year_label(financial_year: int) -> str:
 def get_52week_dates() -> Tuple[datetime, datetime]:
     """
     Get start and end dates for 52-week period from today.
-    
+
     Returns:
         Tuple[datetime, datetime]: (start_date_52w_ago, today)
-        
+
     Example:
         >>> start_52w, today = get_52week_dates()
     """
     today = pd.Timestamp.today()
     start_52w = today - timedelta(days=365)
-    
+
     return start_52w, today
 
 
@@ -154,20 +154,20 @@ def filter_by_date_range(
     df: pd.DataFrame,
     start_date: Union[str, pd.Timestamp],
     end_date: Union[str, pd.Timestamp],
-    date_column: str = "Date"
+    date_column: str = "Date",
 ) -> pd.DataFrame:
     """
     Filter DataFrame by date range.
-    
+
     Args:
         df (pd.DataFrame): DataFrame with date column
         start_date (Union[str, pd.Timestamp]): Start date
         end_date (Union[str, pd.Timestamp]): End date
         date_column (str): Name of date column
-        
+
     Returns:
         pd.DataFrame: Filtered DataFrame
-        
+
     Example:
         >>> df_filtered = filter_by_date_range(
         ...     df,
@@ -177,68 +177,63 @@ def filter_by_date_range(
     """
     if date_column not in df.columns:
         raise ValueError(f"Column '{date_column}' not found in DataFrame")
-    
+
     df_copy = df.copy()
     df_copy[date_column] = pd.to_datetime(df_copy[date_column])
-    
+
     start = pd.to_datetime(start_date)
     end = pd.to_datetime(end_date)
-    
+
     if start > end:
         raise ValueError("start_date must be before end_date")
-    
+
     filtered_df = df_copy[
-        (df_copy[date_column] >= start) &
-        (df_copy[date_column] <= end)
+        (df_copy[date_column] >= start) & (df_copy[date_column] <= end)
     ]
-    
+
     return filtered_df
 
 
 def get_business_days_count(
-    start_date: Union[str, pd.Timestamp],
-    end_date: Union[str, pd.Timestamp]
+    start_date: Union[str, pd.Timestamp], end_date: Union[str, pd.Timestamp]
 ) -> int:
     """
     Get count of business days between two dates.
-    
+
     Args:
         start_date (Union[str, pd.Timestamp]): Start date
         end_date (Union[str, pd.Timestamp]): End date
-        
+
     Returns:
         int: Number of business days
-        
+
     Example:
         >>> days = get_business_days_count("2024-01-01", "2024-12-31")
     """
     start = pd.to_datetime(start_date)
     end = pd.to_datetime(end_date)
-    
+
     business_days = pd.bdate_range(start=start, end=end)
     return len(business_days)
 
 
-def round_to_nearest_date(
-    date: pd.Timestamp,
-    frequency: str = "D"
-) -> pd.Timestamp:
+def round_to_nearest_date(date: pd.Timestamp, frequency: str = "D") -> pd.Timestamp:
     """
     Round date to nearest frequency.
-    
+
     Args:
         date (pd.Timestamp): Date to round
         frequency (str): Frequency ('D'=day, 'M'=month, 'Q'=quarter, 'Y'=year)
-        
+
     Returns:
         pd.Timestamp: Rounded date
-        
+
     Example:
         >>> round_to_nearest_date(pd.Timestamp("2024-01-15"), "M")
         Timestamp('2024-01-31 00:00:00', freq='M')
     """
     date = pd.to_datetime(date)
-    
+
     if frequency == "D":
         return date
     elif frequency == "M":
@@ -254,13 +249,13 @@ def round_to_nearest_date(
 def get_year_ago_date(date: Optional[pd.Timestamp] = None) -> pd.Timestamp:
     """
     Get date from one year ago.
-    
+
     Args:
         date (Optional[pd.Timestamp]): Reference date (default: today)
-        
+
     Returns:
         pd.Timestamp: Date one year ago
-        
+
     Example:
         >>> year_ago = get_year_ago_date()
     """
@@ -268,7 +263,7 @@ def get_year_ago_date(date: Optional[pd.Timestamp] = None) -> pd.Timestamp:
         date = pd.Timestamp.today()
     else:
         date = pd.to_datetime(date)
-    
+
     return date - pd.DateOffset(years=1)
 
 
