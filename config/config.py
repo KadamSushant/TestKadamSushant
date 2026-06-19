@@ -6,6 +6,7 @@ Manages application settings and configuration.
 
 import os
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -38,29 +39,29 @@ API_RETRIES = 3
 
 class Config:
     """Base configuration class."""
-    
+
     ENV = APP_ENV
     DEBUG = APP_DEBUG
     LOG_LEVEL = LOG_LEVEL
-    
+
 
 class DevelopmentConfig(Config):
     """Development environment configuration."""
-    
+
     DEBUG = True
     TESTING = False
 
 
 class ProductionConfig(Config):
     """Production environment configuration."""
-    
+
     DEBUG = False
     TESTING = False
 
 
 class TestingConfig(Config):
     """Testing environment configuration."""
-    
+
     DEBUG = True
     TESTING = True
 
